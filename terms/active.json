@@ -1,0 +1,12 @@
+{
+  "baseUrl": "https://omatty123.github.io/teaching-site",
+  "institution": "Lawrence University",
+  "campus": "Appleton Main Campus",
+  "current": "winter-2027",
+  "terms": ["winter-2027"],
+  "archives": [
+    {"label": "Fall 2026 courses", "href": "https://omatty123.github.io/teaching-fall-2026/"},
+    {"label": "Winter 2026 EAST 370 archive", "href": "https://omatty123.github.io/east370-site/"},
+    {"label": "Spring 2026 HIST 418 Korean Film archive", "href": "https://omatty123.github.io/Modern-Korea-through-Lit-and-Film/"}
+  ]
+}

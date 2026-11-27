@@ -1,0 +1,87 @@
+{
+  "slug": "hist-213",
+  "code": "HIST 213",
+  "displayCode": "HIST / EAST / GLST 213",
+  "title": "East Asia in the Modern World",
+  "description": "Course schedule, readings, maps, and daily materials for East Asia in the Modern World (Winter 2027).",
+  "meeting": {
+    "days": ["Tue", "Thu"],
+    "daysLabel": "Tuesday & Thursday",
+    "start": "10:25",
+    "end": "12:10",
+    "timeLabel": "10:25 a.m.–12:10 p.m.",
+    "location": "Main Hall 211",
+    "shortLocation": "Main 211"
+  },
+  "theme": {
+    "color": "#7a3030",
+    "banner": {
+      "src": "images/hist-213-banner.jpg",
+      "position": "center 38%",
+      "alt": "Honil gangni yeokdae gukdo jido (1402), a Korean map of the known world",
+      "credit": "Kwon Kun and Yi Hoe, Honil gangni yeokdae gukdo jido (1402), public domain"
+    }
+  },
+  "registrar": {
+    "instructors": ["Matty Wegehaupt"],
+    "credits": 6,
+    "crn": "1194 (HIST) · 1195 (EAST) · 1196 (GLST)"
+  },
+  "standingLinks": [
+    {"label": "Canvas", "href": "https://lawrence.instructure.com/courses/13415"},
+    {"label": "Lawrence academic calendar", "href": "https://www.lawrence.edu/academics/trimester-schedule/"}
+  ],
+  "assignmentsHeading": "Assignments",
+  "assignments": [
+    {
+      "label": "Winter 2027 syllabus and assignment dates",
+      "due": "2027-01-05T10:25",
+      "href": "https://lawrence.instructure.com/courses/13415",
+      "note": "To be posted once the Winter 2027 syllabus is finalized."
+    }
+  ],
+  "units": [
+    {"key": "opening", "title": "Opening week: geography, script, and shared traditions", "materials": []},
+    {"key": "term", "title": "Weeks 2–10", "materials": []}
+  ],
+  "schedule": [
+    {
+      "meeting": 1,
+      "date": "2027-01-05",
+      "unit": "opening",
+      "topic": "Introduction and the geography of East Asia",
+      "detail": "No assigned reading",
+      "materials": []
+    },
+    {
+      "meeting": 2,
+      "date": "2027-01-07",
+      "unit": "opening",
+      "topic": "East Asian language, religion, and culture",
+      "detail": "Reading: R. Keith Schoppa, \"Basic Identities,\" pp. 2–23 (tentative)",
+      "materials": [
+        {"label": "Omniglot: Chinese", "href": "https://www.omniglot.com/chinese/index.htm"},
+        {"label": "Hiragana", "href": "https://www.omniglot.com/writing/japanese_hiragana.htm"},
+        {"label": "Katakana", "href": "https://www.omniglot.com/writing/japanese_katakana.htm"},
+        {"label": "Korean script", "href": "https://www.omniglot.com/writing/korean.htm"}
+      ]
+    },
+    {"meeting": 3, "date": "2027-01-12", "unit": "term", "topic": "Meeting 3", "detail": "To be posted with syllabus", "materials": []},
+    {"meeting": 4, "date": "2027-01-14", "unit": "term", "topic": "Meeting 4", "detail": "To be posted with syllabus", "materials": []},
+    {"meeting": 5, "date": "2027-01-19", "unit": "term", "topic": "Meeting 5", "detail": "To be posted with syllabus", "materials": []},
+    {"meeting": 6, "date": "2027-01-21", "unit": "term", "topic": "Meeting 6", "detail": "To be posted with syllabus", "materials": []},
+    {"meeting": 7, "date": "2027-01-26", "unit": "term", "topic": "Meeting 7", "detail": "To be posted with syllabus", "materials": []},
+    {"meeting": 8, "date": "2027-01-28", "unit": "term", "topic": "Meeting 8", "detail": "To be posted with syllabus", "materials": []},
+    {"meeting": 9, "date": "2027-02-02", "unit": "term", "topic": "Meeting 9", "detail": "To be posted with syllabus", "materials": []},
+    {"meeting": 10, "date": "2027-02-04", "unit": "term", "topic": "Meeting 10", "detail": "To be posted with syllabus", "materials": []},
+    {"meeting": 11, "date": "2027-02-09", "unit": "term", "topic": "Meeting 11", "detail": "To be posted with syllabus", "materials": []},
+    {"meeting": 12, "date": "2027-02-16", "unit": "term", "topic": "Meeting 12", "detail": "To be posted with syllabus (after Mid-Term Reading Period, Feb 11–14)", "materials": []},
+    {"meeting": 13, "date": "2027-02-18", "unit": "term", "topic": "Meeting 13", "detail": "To be posted with syllabus", "materials": []},
+    {"meeting": 14, "date": "2027-02-23", "unit": "term", "topic": "Meeting 14", "detail": "To be posted with syllabus", "materials": []},
+    {"meeting": 15, "date": "2027-02-25", "unit": "term", "topic": "Meeting 15", "detail": "To be posted with syllabus", "materials": []},
+    {"meeting": 16, "date": "2027-03-02", "unit": "term", "topic": "Meeting 16", "detail": "To be posted with syllabus", "materials": []},
+    {"meeting": 17, "date": "2027-03-04", "unit": "term", "topic": "Meeting 17", "detail": "To be posted with syllabus", "materials": []},
+    {"meeting": 18, "date": "2027-03-09", "unit": "term", "topic": "Meeting 18", "detail": "To be posted with syllabus", "materials": []},
+    {"meeting": 19, "date": "2027-03-11", "unit": "term", "topic": "Meeting 19", "detail": "To be posted with syllabus", "materials": []}
+  ]
+}

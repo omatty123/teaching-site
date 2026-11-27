@@ -1,0 +1,14 @@
+{
+  "term": "winter-2027",
+  "name": "Winter 2027",
+  "starts": "2027-01-04",
+  "ends": "2027-03-12",
+  "startsLabel": "January 4, 2027",
+  "endsLabel": "March 12, 2027",
+  "calendarSource": "https://www.lawrence.edu/academics/trimester-schedule/",
+  "noClassDates": [
+    {"date": "2027-01-18", "label": "Martin Luther King, Jr. Day (no classes)"},
+    {"date": "2027-02-11", "label": "Mid-Term Reading Period (Feb 11–14, no class)"}
+  ],
+  "courseOrder": ["hist-213"]
+}
