@@ -4,8 +4,7 @@
     python3 build.py           # build all configured terms
     python3 build.py --strict  # also run strict privacy & boundary checks
 
-Nothing outside terms/, kit/, and images/ is hand-edited. Adding a new term is
-one folder under terms/<term>/ and one entry in terms/active.json.
+Matches the Fall 2026 visual system (Today's Prep Cards + Hero B Course Timeline).
 """
 import argparse
 import datetime as dt
@@ -29,6 +28,14 @@ FORBIDDEN_PUBLIC_PATTERNS = [
     (r"private-data/", "private-data path"),
     (r"students\.json", "student roster JSON"),
     (r"attendance\.html", "attendance link"),
+]
+
+DAY_NAMES = [
+    ("Mon", "Monday"),
+    ("Tue", "Tuesday"),
+    ("Wed", "Wednesday"),
+    ("Thu", "Thursday"),
+    ("Fri", "Friday"),
 ]
 
 
@@ -59,6 +66,24 @@ def due_label(stamp):
     return d.strftime("%a %b ") + str(d.day) + " · " + hour
 
 
+def parse_minutes(hhmm):
+    h, m = str(hhmm).split(":")
+    return int(h) * 60 + int(m)
+
+
+def course_gradient(theme):
+    if theme.get("gradient"):
+        return theme["gradient"]
+    color = theme.get("color", "#7a3030")
+    if color.lower() == "#7a3030":
+        return "linear-gradient(135deg, #542020 0%, #873a3a 100%)"
+    if color.lower() == "#245a8d":
+        return "linear-gradient(135deg, #173f67 0%, #2d689f 100%)"
+    if color.lower() == "#2d5a50":
+        return "linear-gradient(135deg, #17352e 0%, #3f6a60 100%)"
+    return f"linear-gradient(135deg, {color} 0%, {color} 100%)"
+
+
 def chips(items):
     return "".join(
         f'<a class="ft-chip" href="{e(m["href"])}">{e(m["label"])}</a>'
@@ -84,6 +109,9 @@ def page_head(site, *, title, description, og_image, rel="", og_path=""):
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(description)}">
 <meta name="twitter:image" content="{base}/{og_image}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{rel}kit/site.css?v={css_v}">"""
 
 
@@ -114,7 +142,6 @@ def build_course_home(site, term, course, root=ROOT):
             f'<span class="ft-mats">{chips(s.get("materials", []))}</span>'
             f"</li>"
         )
-        # Insert Mid-Term Reading Period notice immediately after Tue Feb 9 if present.
         if s["date"] == "2027-02-09" and "2027-02-11" in no_class:
             row += (
                 '<li class="ft-day is-break">'
@@ -130,10 +157,11 @@ def build_course_home(site, term, course, root=ROOT):
             continue
         first, last = u["days"][0]["date"], u["days"][-1]["date"]
         is_open = first <= nxt["date"] <= last
+        cur_cls = " is-current" if is_open else ""
         n_cls = len(u["days"])
-        extra = f'<p class="ft-unit-mats">Unit resources: {chips(u.get("materials"))}</p>' if u.get("materials") else ""
+        extra = f'<p class="ft-unit-mats">Across the unit: {chips(u.get("materials"))}</p>' if u.get("materials") else ""
         unit_blocks.append(
-            f'<details class="ft-unit" data-start="{e(first)}" data-end="{e(last)}"{" open" if is_open else ""}>'
+            f'<details class="ft-unit{cur_cls}" data-start="{e(first)}" data-end="{e(last)}"{" open" if is_open else ""}>'
             f'<summary><span class="ft-unit-dates">{e(date_range(first, last))}</span>'
             f'<span class="ft-unit-title"><strong>{e(u["title"])}</strong></span>'
             f'<span class="ft-unit-count">{n_cls} class{"es" if n_cls != 1 else ""}</span></summary>'
@@ -161,20 +189,18 @@ def build_course_home(site, term, course, root=ROOT):
         "classEnd": m["end"],
     }, ensure_ascii=False).replace("</", "<\\/")
 
-    due_html = ""
+    due_block = ""
     if due:
         due_link = (
             f'<a id="ft-due-link" href="{e(due["href"])}"><strong id="ft-due-label">{e(due["label"])}</strong></a>'
             if due.get("href")
             else f'<strong id="ft-due-label">{e(due["label"])}</strong>'
         )
-        due_html = (
-            f'<aside class="now-panel due-panel" aria-labelledby="ft-due-h">'
-            f'<p class="panel-label" id="ft-due-h">Upcoming</p>'
+        due_block = (
+            f'<p class="ft-date-label" id="ft-due-h">Upcoming</p>'
             f"{due_link}"
-            f'<p id="ft-due-when">{e(due_label(due["due"]))}</p>'
-            f'<p id="ft-due-note">{e(due.get("note", ""))}</p>'
-            f"</aside>"
+            f'<p class="ft-due-when" id="ft-due-when">{e(due_label(due["due"]))}</p>'
+            f'<p class="ft-due-note" id="ft-due-note">{e(due.get("note", ""))}</p>'
         )
 
     out_html = f"""<!doctype html>
@@ -184,60 +210,51 @@ def build_course_home(site, term, course, root=ROOT):
            description=course["description"], og_image=banner["src"], rel=rel,
            og_path=f"{term_id}/{slug}/")}
 </head>
-<body style="--course:{e(course['theme']['color'])}">
+<body class="ft-page" style="--course:{e(course['theme']['color'])}">
 <a class="skip-link" href="#main">Skip to schedule</a>
-<nav class="crumb" aria-label="Breadcrumb"><a href="{rel}">&larr; Back to {e(term['name'])} courses</a><span>{e(course['displayCode'])} · {e(term['name'])}</span></nav>
-<div class="wrap" id="main">
-  <header class="course-head">
-    <div>
-      <h1>{e(course['title'])}</h1>
-      <p class="term-meta">{e(course['displayCode'])} · {e(term['name'])} · {e(m['daysLabel'])}, {e(m['timeLabel'])} · {e(m['location'])}</p>
-    </div>
-    <figure class="course-head-thumb">
-      <img src="{rel}{e(banner['src'])}" alt="{e(banner['alt'])}" style="object-position:{e(banner.get('position', 'center'))}">
-      <figcaption>{e(banner['credit'])}</figcaption>
-    </figure>
-  </header>
+<nav class="ft-crumb" aria-label="Breadcrumb"><a href="{rel}">&larr; All {e(term['name'])} courses</a><span>{e(course['displayCode'])} · {e(term['name'])}</span></nav>
 
-  <div class="now-grid">
-    <section class="now-panel" aria-labelledby="ft-next-date">
-      <p class="panel-label" id="ft-next-date">Next class · {e(long_date(nxt['date']))}</p>
-      <h2 id="ft-next-topic">{e(nxt['topic'])}</h2>
-      <p id="ft-next-detail">{e(nxt.get('detail', ''))}</p>
-      <p class="chip-row" id="ft-next-mats">{chips(nxt.get('materials', []))}</p>
-    </section>
-    {due_html}
+<header class="ft-hero" style="background-image:url('{rel}{e(banner['src'])}');background-position:{e(banner.get('position', 'center 38%'))}">
+  <div class="ft-day-lead">
+    <p class="ft-date-label" id="ft-next-date">Next class · {e(long_date(nxt['date']))}</p>
+    <h1 id="ft-next-topic">{e(nxt['topic'])}</h1>
+    <p class="ft-day-detail" id="ft-next-detail">{e(nxt.get('detail', ''))}</p>
+    <p class="ft-day-links" id="ft-next-mats">{chips(nxt.get('materials', []))}</p>
   </div>
+  <aside class="ft-due-b" aria-labelledby="ft-due-h">
+    {due_block}
+    <p class="ft-course-line">{e(course['code'])} · {e(course['title'])}<br>{e(m['daysLabel'])} · {e(m['timeLabel'])} · {e(m['shortLocation'])}</p>
+  </aside>
+</header>
 
-  <nav class="standing-bar" aria-label="Course links">{standing}</nav>
+<nav class="ft-standing" aria-label="Course links">{standing}</nav>
 
-  <div class="timeline-layout">
-    <section aria-labelledby="term-heading">
-      <h2 id="term-heading">Schedule ({len(sched)} regular meetings)</h2>
-      {"".join(unit_blocks)}
+<main class="ft-main" id="main">
+  <section class="ft-term" aria-labelledby="term-heading">
+    <h2 id="term-heading">The term, unit by unit</h2>
+    {"".join(unit_blocks)}
+  </section>
+  <aside class="ft-side">
+    <section aria-labelledby="assign-heading">
+      <h2 id="assign-heading">{e(course.get("assignmentsHeading", "Assignments"))}</h2>
+      <ol class="ft-assigns">{"".join(assign_items)}</ol>
     </section>
-    <aside class="side-col">
-      <section aria-labelledby="assign-heading">
-        <h2 id="assign-heading">{e(course.get("assignmentsHeading", "Assignments"))}</h2>
-        <ol class="ft-assigns">{"".join(assign_items)}</ol>
-      </section>
-      <section class="course-record" aria-labelledby="record-heading">
-        <h2 id="record-heading">Course record</h2>
-        <dl>
-          <div><dt>Instructor</dt><dd>{e(" · ".join(reg["instructors"]))}</dd></div>
-          <div><dt>Meets</dt><dd>{e(m["daysLabel"])}<br>{e(m["timeLabel"])} · {e(m["location"])}</dd></div>
-          <div><dt>Term</dt><dd>{e(term["startsLabel"])} – {e(term["endsLabel"])}</dd></div>
-          <div><dt>Credits</dt><dd>{e(reg["credits"])} · CRN {e(reg["crn"])}</dd></div>
-        </dl>
-      </section>
-    </aside>
-  </div>
+    <section class="ft-record" aria-labelledby="record-heading">
+      <h2 id="record-heading">Course record</h2>
+      <dl>
+        <div><dt>Instructor</dt><dd>{e(" · ".join(reg["instructors"]))}</dd></div>
+        <div><dt>Meets</dt><dd>{e(m["daysLabel"])}<br>{e(m["timeLabel"])} · {e(m["location"])}</dd></div>
+        <div><dt>Term</dt><dd>{e(term["startsLabel"])} – {e(term["endsLabel"])}</dd></div>
+        <div><dt>Credits</dt><dd>{e(reg["credits"])} · CRN {e(reg["crn"])}</dd></div>
+      </dl>
+    </section>
+  </aside>
+</main>
 
-  <footer class="site-footer">
-    <span>{e(course['displayCode'])} · {e(term['name'])} · {e(site['institution'])}</span>
-    <a href="{rel}">Back to {e(term['name'])} courses</a>
-  </footer>
-</div>
+<footer class="site-footer">
+  <span>{e(course['displayCode'])} · {e(term['name'])} · {e(site['institution'])}</span>
+  <a href="{rel}">All {e(term['name'])} courses</a>
+</footer>
 <script type="application/json" id="ft-data">{client_data}</script>
 <script src="{rel}kit/course-timeline.js?v={js_v}"></script>
 </body>
@@ -248,7 +265,6 @@ def build_course_home(site, term, course, root=ROOT):
     out_path = out_dir / "index.html"
     out_path.write_text(out_html)
 
-    # Fixed Canvas redirect for today's lesson page (falls back to course home).
     lesson_pages = [
         {"date": s["date"], "href": mat["href"]}
         for s in sched
@@ -268,41 +284,111 @@ document.getElementById('go').href=h;location.replace(h);}})();</script></body><
     return out_path
 
 
+def build_weekly_schedule(term, courses):
+    """Build Fall-style visual Mon-Fri block schedule + mobile list + key term dates."""
+    term_id = term["term"]
+    start_hour = 10
+    end_hour = 14
+    for c in courses:
+        s_min = parse_minutes(c["meeting"]["start"])
+        e_min = parse_minutes(c["meeting"]["end"])
+        start_hour = min(start_hour, s_min // 60)
+        end_hour = max(end_hour, (e_min + 59) // 60)
+    px_per_hour = 46
+    track_h = (end_hour - start_hour) * px_per_hour + 18
+
+    time_labels = "".join(
+        f'<span class="time-label" style="top:{(h - start_hour) * px_per_hour}px">'
+        f'{(h if h <= 12 else h - 12)}:00</span>'
+        for h in range(start_hour, end_hour + 1)
+    )
+
+    desktop_cols = []
+    mobile_days = []
+    for short_d, full_d in DAY_NAMES:
+        blocks = []
+        mblocks = []
+        for c in courses:
+            m = c["meeting"]
+            if short_d not in m.get("days", []):
+                continue
+            s_min = parse_minutes(m["start"])
+            e_min = parse_minutes(m["end"])
+            top_px = round((s_min - start_hour * 60) * px_per_hour / 60)
+            h_px = round((e_min - s_min) * px_per_hour / 60)
+            href = f'{e(term_id)}/{e(c["slug"])}/'
+            col = e(c["theme"]["color"])
+            blocks.append(
+                f'<a class="class-block" style="--top:{top_px}px;--height:{h_px}px;--course:{col}" '
+                f'href="{href}" aria-label="{e(c["code"])}, {full_d}, {e(m["timeLabel"])}, {e(m["location"])}">'
+                f'<strong>{e(c["code"])}</strong><span>{e(m["start"])}–{e(m["end"])} · {e(m["shortLocation"])}</span></a>'
+            )
+            mblocks.append(
+                f'<a class="mobile-block" style="--course:{col}" href="{href}">'
+                f'<b>{e(c["code"])}</b><span>{e(m["start"])}–{e(m["end"])} · {e(m["shortLocation"])}</span></a>'
+            )
+        desktop_cols.append(
+            f'<div class="day-column"><div class="day-name">{short_d}</div>'
+            f'<div class="day-track">{"".join(blocks)}</div></div>'
+        )
+        if mblocks:
+            mobile_days.append(f'<div class="mobile-day"><strong>{full_d}</strong><div>{"".join(mblocks)}</div></div>')
+
+    milestones = [
+        (term["startsLabel"].replace(", 2027", ""), "Term classes begin"),
+        *[(short_date(x["date"]).split(" ", 1)[1], x["label"]) for x in term.get("noClassDates", [])],
+        (term["endsLabel"].replace(", 2027", ""), "Last day of classes"),
+    ]
+    strip = "".join(f'<div class="term-date"><strong>{e(d)}</strong>{e(lbl)}</div>' for d, lbl in milestones)
+
+    return f"""<section class="week-panel" id="week" aria-labelledby="weekTitle">
+  <div class="section-heading"><h2 id="weekTitle">Weekly schedule</h2><p>Appleton Main Campus</p></div>
+  <div class="week-card" style="--track-height:{track_h}px">
+    <div class="week-desktop" aria-label="{e(term['name'])} weekly schedule">
+      <div class="time-column"><div class="day-name" aria-hidden="true"></div><div class="day-track" aria-hidden="true">{time_labels}</div></div>
+      {"".join(desktop_cols)}
+    </div>
+    <div class="week-mobile">{"".join(mobile_days)}</div>
+    <div class="term-strip" aria-label="Key {e(term['name'])} dates">{strip}</div>
+  </div>
+</section>"""
+
+
 def build_term_index(site, term, courses, root=ROOT):
     term_id = term["term"]
     today = dt.date.today().isoformat()
     cards = []
-    week_rows = []
     soonest = None
 
     for c in courses:
         slug = c["slug"]
         m = c["meeting"]
         banner = c["theme"]["banner"]
+        grad = course_gradient(c["theme"])
         nxt = next((s for s in c["schedule"] if s["date"] >= today), c["schedule"][-1])
         if soonest is None or nxt["date"] < soonest[0]["date"]:
             soonest = (nxt, c)
-        links = [f'<a href="{e(term_id)}/{e(slug)}/">Course page</a>']
+        links = [f'<a href="{e(term_id)}/{e(slug)}/">Course home</a>']
         for l in c.get("standingLinks", []):
             links.append(f'<a href="{e(l["href"])}">{e(l["label"])}</a>')
         cards.append(f"""
-<article class="course-card" style="--course:{e(c['theme']['color'])}">
-  <div class="course-card-img" style="background-image:url('{e(banner['src'])}');background-position:{e(banner.get('position', 'center'))}" role="img" aria-label="{e(banner['alt'])}"></div>
-  <div class="course-card-body">
-    <span class="course-code">{e(c['displayCode'])}</span>
-    <h2><a href="{e(term_id)}/{e(slug)}/">{e(c['title'])}</a></h2>
-    <p class="course-meets">{e(m['daysLabel'])} · {e(m['timeLabel'])} · {e(m['location'])}</p>
-    <p class="course-next"><strong>Next:</strong> {e(short_date(nxt['date']))} · {e(nxt['topic'])}</p>
-    <div class="course-links">{"".join(links)}</div>
+<article class="course-dispatch" style="--course:{e(c['theme']['color'])};--course-gradient:{e(grad)}">
+  <figure class="dispatch-image">
+    <img src="{e(banner['src'])}" alt="{e(banner['alt'])}" style="object-position:{e(banner.get('position', 'center 38%'))}">
+    <figcaption>{e(banner['credit'])}</figcaption>
+  </figure>
+  <div class="dispatch-identity">
+    <h3>{e(c['title'])}</h3>
+    <p class="course-code">{e(c['displayCode'])}</p>
+    <p>{e(m['daysLabel'])} · {e(m['timeLabel'])} · {e(m['location'])}</p>
+  </div>
+  <nav class="dispatch-links" aria-label="{e(c['code'])} destinations">{"".join(links)}</nav>
+  <div class="dispatch-session">
+    <span>Next meeting</span>
+    <strong>{e(short_date(nxt['date']))}</strong>
+    <p>{e(nxt['topic'])}</p>
   </div>
 </article>""")
-        week_rows.append(
-            f"<tr><td><strong>{e(c['displayCode'])}</strong></td>"
-            f"<td>{e(c['title'])}</td>"
-            f"<td>{e(m['daysLabel'])}</td>"
-            f"<td>{e(m['timeLabel'])}</td>"
-            f"<td>{e(m['location'])}</td></tr>"
-        )
 
     archives_html = "".join(
         f'<li><a href="{e(a["href"])}">{e(a["label"])}</a></li>'
@@ -312,12 +398,28 @@ def build_term_index(site, term, courses, root=ROOT):
     next_strip = ""
     if soonest:
         s_row, s_course = soonest
+        detail = f" · {s_row['detail']}" if s_row.get("detail") else ""
         next_strip = (
-            f'<section class="next-strip" aria-label="Next meeting">'
-            f'<div><strong>Next class: {e(s_course["code"])} · {e(long_date(s_row["date"]))}</strong>'
-            f'<p>{e(s_row["topic"])} · {e(s_row.get("detail", ""))}</p></div>'
-            f'<a href="{e(term_id)}/{e(s_course["slug"])}/">Open course page &rarr;</a>'
+            f'<section class="homepage-next" aria-labelledby="nextUpHeading">'
+            f'<h2 id="nextUpHeading">Next up</h2>'
+            f'<div><strong>{e(s_course["code"])} · {e(long_date(s_row["date"]))}</strong>'
+            f'<p>{e(s_row["topic"])}{e(detail)}</p></div>'
+            f'<a href="{e(term_id)}/{e(s_course["slug"])}/">Open course home &rarr;</a>'
             f"</section>"
+        )
+
+    week_html = build_weekly_schedule(term, courses)
+    if len(courses) == 1:
+        stage_html = (
+            f'<div class="term-stage--single">'
+            f'<div class="student-dispatches">{"".join(cards)}</div>'
+            f"{week_html}"
+            f"</div>"
+        )
+    else:
+        stage_html = (
+            f'<div class="student-dispatches">{"".join(cards)}</div>'
+            f'<div class="week-section--below">{week_html}</div>'
         )
 
     index_html = f"""<!doctype html>
@@ -327,36 +429,25 @@ def build_term_index(site, term, courses, root=ROOT):
            description=f"Public course homes, schedules, and links for {term['name']} at {site['institution']}.",
            og_image=first_img, rel="", og_path="")}
 </head>
-<body>
+<body class="student-index-page">
 <a class="skip-link" href="#courses">Skip to courses</a>
-<div class="wrap" id="courses">
-  <header class="term-head">
-    <h1>{e(term['name'])} Courses</h1>
-    <p class="term-meta">{e(site['institution'])} · {e(term['startsLabel'])} – {e(term['endsLabel'])}</p>
-  </header>
-
+<header class="student-masthead">
+  <p class="mast-meta">{e(site['institution'])} · {e(term['name'])}</p>
+  <h1>{e(term['name'])} Courses</h1>
+  <span class="mast-dates">{e(term['startsLabel'])} – {e(term['endsLabel'])}</span>
+</header>
+<main id="courses" class="student-index-main">
   {next_strip}
-
-  <div class="course-grid">{"".join(cards)}</div>
-
-  <section class="section-block" aria-labelledby="sched-h">
-    <h2 id="sched-h">Weekly schedule</h2>
-    <table class="week-table">
-      <thead><tr><th scope="col">Course</th><th scope="col">Title</th><th scope="col">Days</th><th scope="col">Time</th><th scope="col">Room</th></tr></thead>
-      <tbody>{"".join(week_rows)}</tbody>
-    </table>
-  </section>
-
-  <section class="section-block" aria-labelledby="arch-h">
+  {stage_html}
+  <section class="archive-bar" aria-labelledby="arch-h">
     <h2 id="arch-h">Past terms</h2>
     <ul class="archive-list">{archives_html}</ul>
   </section>
-
-  <footer class="site-footer">
-    <span>Matty Wegehaupt · {e(site['institution'])}</span>
-    <span>{e(term['name'])}</span>
-  </footer>
-</div>
+</main>
+<footer class="site-footer">
+  <span>Matty Wegehaupt · {e(site['institution'])}</span>
+  <span>{e(term['name'])}</span>
+</footer>
 </body>
 </html>
 """
