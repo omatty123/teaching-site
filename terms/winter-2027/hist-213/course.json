@@ -5,7 +5,10 @@
   "title": "East Asia in the Modern World",
   "description": "Course schedule, readings, maps, and daily materials for East Asia in the Modern World (Winter 2027).",
   "meeting": {
-    "days": ["Tue", "Thu"],
+    "days": [
+      "Tue",
+      "Thu"
+    ],
     "daysLabel": "Tuesday & Thursday",
     "start": "10:25",
     "end": "12:10",
@@ -23,26 +26,76 @@
     }
   },
   "registrar": {
-    "instructors": ["Matty Wegehaupt"],
+    "instructors": [
+      "Matty Wegehaupt"
+    ],
     "credits": 6,
     "crn": "1194 (HIST) · 1195 (EAST) · 1196 (GLST)"
   },
   "standingLinks": [
-    {"label": "Canvas", "href": "https://lawrence.instructure.com/courses/13415"},
-    {"label": "Lawrence academic calendar", "href": "https://www.lawrence.edu/academics/trimester-schedule/"}
+    {
+      "label": "Canvas",
+      "href": "https://lawrence.instructure.com/courses/13415"
+    },
+    {
+      "label": "Syllabus",
+      "href": "https://lawrence.instructure.com/courses/13415/assignments/syllabus"
+    },
+    {
+      "label": "Lawrence academic calendar",
+      "href": "https://www.lawrence.edu/academics/trimester-schedule/"
+    }
   ],
   "assignmentsHeading": "Assignments",
   "assignments": [
     {
-      "label": "Winter 2027 syllabus and assignment dates",
-      "due": "2027-01-05T10:25",
-      "href": "https://lawrence.instructure.com/courses/13415",
-      "note": "To be posted once the Winter 2027 syllabus is finalized."
+      "label": "Primary Source Analysis Project 1",
+      "due": "2027-01-24T12:00",
+      "href": "https://lawrence.instructure.com/courses/13415/assignments/150325",
+      "note": "10%"
+    },
+    {
+      "label": "Midterm platebook",
+      "due": "2027-02-09T12:10",
+      "href": "https://lawrence.instructure.com/courses/13415/assignments/150324",
+      "note": "10% · due at the end of class"
+    },
+    {
+      "label": "Primary Source Analysis Project 2",
+      "due": "2027-02-16T23:59",
+      "href": "https://lawrence.instructure.com/courses/13415/assignments/150326",
+      "note": "15%"
+    },
+    {
+      "label": "Primary Source Analysis Project 3",
+      "due": "2027-03-07T12:00",
+      "href": "https://lawrence.instructure.com/courses/13415/assignments/150327",
+      "note": "15%"
+    },
+    {
+      "label": "Final platebook",
+      "due": "2027-03-11T12:10",
+      "href": "https://lawrence.instructure.com/courses/13415/assignments/150323",
+      "note": "10% · due at the end of class"
+    },
+    {
+      "label": "Final presentation files",
+      "due": "2027-03-15T10:30",
+      "href": "https://lawrence.instructure.com/courses/13415/assignments/150322",
+      "note": "15%"
     }
   ],
   "units": [
-    {"key": "opening", "title": "Opening week: geography, script, and shared traditions", "materials": []},
-    {"key": "term", "title": "Weeks 2–10", "materials": []}
+    {
+      "key": "opening",
+      "title": "Opening week: geography, script, and shared traditions",
+      "materials": []
+    },
+    {
+      "key": "term",
+      "title": "Weeks 2–10",
+      "materials": []
+    }
   ],
   "schedule": [
     {
@@ -50,38 +103,169 @@
       "date": "2027-01-05",
       "unit": "opening",
       "topic": "Introduction and the geography of East Asia",
-      "detail": "No assigned reading",
+      "detail": "No assigned reading. Bring what you already know about the region to our first map exercise. In class: Try one of the guiding questions on the map.",
       "materials": []
     },
     {
       "meeting": 2,
       "date": "2027-01-07",
       "unit": "opening",
-      "topic": "East Asian language, religion, and culture",
-      "detail": "Reading: R. Keith Schoppa, \"Basic Identities,\" pp. 2–23 (tentative)",
+      "topic": "East Asian languages, religion, and culture",
+      "detail": "Primary sources: Jeong Inji’s 1446 postscript on the new Korean script. Read the excerpt on your plate before class. Secondary reading: Charles Holcombe, “What Is East Asia?” A History of East Asia, 2nd ed., pp. 1–11. R. Keith Schoppa, “Basic Identities,” pp. 16–23, beginning at “Three Ways of Thought in Traditional East Asia.”",
       "materials": [
-        {"label": "Omniglot: Chinese", "href": "https://www.omniglot.com/chinese/index.htm"},
-        {"label": "Hiragana", "href": "https://www.omniglot.com/writing/japanese_hiragana.htm"},
-        {"label": "Katakana", "href": "https://www.omniglot.com/writing/japanese_katakana.htm"},
-        {"label": "Korean script", "href": "https://www.omniglot.com/writing/korean.htm"}
+        {
+          "label": "Omniglot: Chinese",
+          "href": "https://www.omniglot.com/chinese/index.htm"
+        },
+        {
+          "label": "Hiragana",
+          "href": "https://www.omniglot.com/writing/japanese_hiragana.htm"
+        },
+        {
+          "label": "Katakana",
+          "href": "https://www.omniglot.com/writing/japanese_katakana.htm"
+        },
+        {
+          "label": "Korean script",
+          "href": "https://www.omniglot.com/writing/korean.htm"
+        }
       ]
     },
-    {"meeting": 3, "date": "2027-01-12", "unit": "term", "topic": "Meeting 3", "detail": "To be posted with syllabus", "materials": []},
-    {"meeting": 4, "date": "2027-01-14", "unit": "term", "topic": "Meeting 4", "detail": "To be posted with syllabus", "materials": []},
-    {"meeting": 5, "date": "2027-01-19", "unit": "term", "topic": "Meeting 5", "detail": "To be posted with syllabus", "materials": []},
-    {"meeting": 6, "date": "2027-01-21", "unit": "term", "topic": "Meeting 6", "detail": "To be posted with syllabus", "materials": []},
-    {"meeting": 7, "date": "2027-01-26", "unit": "term", "topic": "Meeting 7", "detail": "To be posted with syllabus", "materials": []},
-    {"meeting": 8, "date": "2027-01-28", "unit": "term", "topic": "Meeting 8", "detail": "To be posted with syllabus", "materials": []},
-    {"meeting": 9, "date": "2027-02-02", "unit": "term", "topic": "Meeting 9", "detail": "To be posted with syllabus", "materials": []},
-    {"meeting": 10, "date": "2027-02-04", "unit": "term", "topic": "Meeting 10", "detail": "To be posted with syllabus", "materials": []},
-    {"meeting": 11, "date": "2027-02-09", "unit": "term", "topic": "Meeting 11", "detail": "To be posted with syllabus", "materials": []},
-    {"meeting": 12, "date": "2027-02-16", "unit": "term", "topic": "Meeting 12", "detail": "To be posted with syllabus (after Mid-Term Reading Period, Feb 11–14)", "materials": []},
-    {"meeting": 13, "date": "2027-02-18", "unit": "term", "topic": "Meeting 13", "detail": "To be posted with syllabus", "materials": []},
-    {"meeting": 14, "date": "2027-02-23", "unit": "term", "topic": "Meeting 14", "detail": "To be posted with syllabus", "materials": []},
-    {"meeting": 15, "date": "2027-02-25", "unit": "term", "topic": "Meeting 15", "detail": "To be posted with syllabus", "materials": []},
-    {"meeting": 16, "date": "2027-03-02", "unit": "term", "topic": "Meeting 16", "detail": "To be posted with syllabus", "materials": []},
-    {"meeting": 17, "date": "2027-03-04", "unit": "term", "topic": "Meeting 17", "detail": "To be posted with syllabus", "materials": []},
-    {"meeting": 18, "date": "2027-03-09", "unit": "term", "topic": "Meeting 18", "detail": "To be posted with syllabus", "materials": []},
-    {"meeting": 19, "date": "2027-03-11", "unit": "term", "topic": "Meeting 19", "detail": "To be posted with syllabus", "materials": []}
+    {
+      "meeting": 3,
+      "date": "2027-01-12",
+      "unit": "term",
+      "topic": "How Europe became the standard of modernity",
+      "detail": "Secondary reading: Columbia Asia for Educators, “What Do We Mean by ‘Modern’?” Skim Andre Gunder Frank, ReORIENT, introduction, pp. 1–51, for his thesis and strongest piece of evidence. Platebook: Choose your guiding question and write your first answer.",
+      "materials": []
+    },
+    {
+      "meeting": 4,
+      "date": "2027-01-14",
+      "unit": "term",
+      "topic": "The Imjin War and the invasion of Joseon",
+      "detail": "Textbook: Read pp. 247–254. Primary sources: Hideyoshi’s letter and Keinen’s journal, SJT, vol. 1, pp. 465–472.",
+      "materials": []
+    },
+    {
+      "meeting": 5,
+      "date": "2027-01-19",
+      "unit": "term",
+      "topic": "From Ming to Qing and the Macartney embassy",
+      "detail": "Textbook: For background, ch. 16. Primary sources: Shi Kefa’s letters in “Horrid Beyond Description,” pp. 30–32 and Qianlong’s 1793 letter to George III.",
+      "materials": []
+    },
+    {
+      "meeting": 6,
+      "date": "2027-01-21",
+      "unit": "term",
+      "topic": "Joseon land reform and Tokugawa social order",
+      "detail": "Textbook: For background, pp. 254–263 and ch. 17. Primary sources: Yu Hyŏngwŏn’s proposal for land reform, SKT, pp. 70–77 and 79–80, and “Laws of Military Households”.",
+      "materials": []
+    },
+    {
+      "meeting": 7,
+      "date": "2027-01-26",
+      "unit": "term",
+      "topic": "Current events and presentation workshop",
+      "detail": "Bring a current news story about China, Korea, or Japan. Identify one historical question your group would have to answer to explain the story to our class.",
+      "materials": []
+    },
+    {
+      "meeting": 8,
+      "date": "2027-01-28",
+      "unit": "term",
+      "topic": "Treaty ports in Qing China and Tokugawa Japan",
+      "detail": "Textbook: For background, pp. 306–313. Primary sources: Treaty of Nanjing, arts. II–V and X, and Harris Treaty, arts. III, IV, and VI. Compare what Chinese and Japanese officials had to concede.",
+      "materials": []
+    },
+    {
+      "meeting": 9,
+      "date": "2027-02-02",
+      "unit": "term",
+      "topic": "Meiji transformation",
+      "detail": "Textbook: For background, ch. 20. Primary sources: “The Meiji Restoration” and “The Iwakura Mission,” SJT, pp. 669–674 and 677–681.",
+      "materials": []
+    },
+    {
+      "meeting": 10,
+      "date": "2027-02-04",
+      "unit": "term",
+      "topic": "Taiping and Tonghak",
+      "detail": "Primary sources: The Taiping land program, SCT, pp. 223–226, and the teachings of Choe Cheu and Choe Sihyeong (spelled Ch’oe Cheu and Ch’oe Sihyŏng in the reading) in “The Emergence of the Tonghak Religion,” SKT, pp. 228–235. Bring a passage about the social order from each.",
+      "materials": []
+    },
+    {
+      "meeting": 11,
+      "date": "2027-02-09",
+      "unit": "term",
+      "topic": "Joseon responses to the West and Tonghak in film",
+      "detail": "Textbook: For background, ch. 21. Primary sources: “The Defense of Confucian Orthodoxy,” SKT, pp. 235–244. Revisit Choe Sihyeong, SKT, pp. 229–230 and 234–235. In class: A sequence from Im Kwon-taek’s Fly High, Run Far (1991). Due: Midterm platebook with your guiding-question update, at the end of class.",
+      "materials": []
+    },
+    {
+      "meeting": 12,
+      "date": "2027-02-16",
+      "unit": "term",
+      "topic": "Japanese nationalism and the rise of empire",
+      "detail": "Textbook: For background, ch. 22. Primary sources: Tokutomi Sohō, “A Japanese Nationalist’s View of the West and Asia,” SJT, pp. 798–811 (abridged). Due: Primary Source Interpretation Project 2 this evening.",
+      "materials": []
+    },
+    {
+      "meeting": 13,
+      "date": "2027-02-18",
+      "unit": "term",
+      "topic": "Korean and Chinese nationalisms",
+      "detail": "Textbook: For background, chs. 23–24. Primary sources: Korea’s Declaration of Independence (longer selection through the Three Open Pledges, SKT, pp. 337–339), and Lu Xun’s preface to A Call to Arms.",
+      "materials": []
+    },
+    {
+      "meeting": 14,
+      "date": "2027-02-23",
+      "unit": "term",
+      "topic": "The Pacific War",
+      "detail": "Textbook: For background, pp. 430–438. Primary sources: Read Konoe’s 1937 address and Chiang Kai-shek’s reply to a later Konoe statement, SMC, pp. 315–316 and 319–324, and Kim Tŏkchin’s testimony, “I Have Much to Say to the Korean Government.” Kim Tŏkchin’s testimony describes rape and sexual slavery under the Japanese military.",
+      "materials": []
+    },
+    {
+      "meeting": 15,
+      "date": "2027-02-25",
+      "unit": "term",
+      "topic": "Civil war and revolution in China",
+      "detail": "Textbook: For background, ch. 25. Primary sources: He Zhen, “What Women Should Know about Communism” (longer selection), and Chiang Kai-shek, “Essentials of the New Life Movement.” In class: Compare both with the opening paragraphs of section II in Mao Zedong’s “Reform Our Study.”",
+      "materials": []
+    },
+    {
+      "meeting": 16,
+      "date": "2027-03-02",
+      "unit": "term",
+      "topic": "Rebuilding Japan and governing the People’s Republic of China",
+      "detail": "Textbook: For background, pp. 461–470 and 472–489. Primary sources: Constitution of Japan (1947), arts. 1, 9, and 21, and Lu Dingyi’s Hundred Flowers speech. Compare the limits each text places on political authority and dissent.",
+      "materials": []
+    },
+    {
+      "meeting": 17,
+      "date": "2027-03-04",
+      "unit": "term",
+      "topic": "Divided Korea and the costs of Japanese economic growth",
+      "detail": "Textbook: For background, chs. 28–29. Primary sources: Hwang Sun-won, “Cranes,” and the 1960 White Paper on the People’s Livelihood. In class: Compare the White Paper with the Minamata protesters’ declaration.",
+      "materials": []
+    },
+    {
+      "meeting": 18,
+      "date": "2027-03-09",
+      "unit": "term",
+      "topic": "Contemporary East Asia · group presentations",
+      "detail": "Bring a question about the historical context or the evidence used by another group.",
+      "materials": []
+    },
+    {
+      "meeting": 19,
+      "date": "2027-03-11",
+      "unit": "term",
+      "topic": "Contemporary East Asia · group presentations",
+      "detail": "Final presentations and end-of-term participation self-evaluation. We will close by answering all four guiding questions and comparing the evidence our class finds most persuasive. Due: Final platebook with your answer to your guiding question, at the end of class.",
+      "materials": []
+    }
   ]
 }
