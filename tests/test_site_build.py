@@ -30,6 +30,17 @@ class TeachingSiteTests(unittest.TestCase):
         self.assertEqual(dates, sorted(dates))
         self.assertTrue({s["date"] for s in course["schedule"]} <= set(dates))
 
+    def test_map_quiz_is_complete_and_has_no_private_paths(self):
+        import re
+        quiz = ROOT / "winter-2027/hist-213/map-quiz"
+        page = (quiz / "index.html").read_text()
+        for part in re.findall(r'(?:src|href)="((?!https?:)[^"]+)"', page):
+            self.assertTrue((quiz / part).is_file(), part)
+        for f in [quiz / "index.html", *quiz.glob("assets/*.js"), *quiz.glob("assets/*.css")]:
+            for pattern, label in build.FORBIDDEN_PUBLIC_PATTERNS:
+                self.assertIsNone(re.search(pattern, f.read_text()), f"{label} in {f.name}")
+        self.assertIn("map-quiz/", (ROOT / "winter-2027/hist-213/index.html").read_text())
+
     def test_house_style_check_clean_on_generated_pages(self):
         checker = Path.home() / ".claude/hooks/house-style-check.py"
         if not checker.is_file():

@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Map Quiz · HIST 213</title><meta name="description" content="Learn the places in our HIST 213 readings on a satellite map, one set at a time.">
-<meta property="og:title" content="Map Quiz · HIST 213"><meta property="og:description" content="Learn the places in our HIST 213 readings on a satellite map, one set at a time."><meta property="og:type" content="website"><meta property="og:url" content="https://omatty123.github.io/teaching-site/winter-2027/hist-213/map-quiz/"><meta property="og:image" content="https://omatty123.github.io/teaching-site/winter-2027/hist-213/map-quiz/assets/map-quiz-preview.jpg"><meta property="og:image:alt" content="Satellite map of Japan with the treaty ports in our readings labeled">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Map Quiz · HIST 213"><meta name="twitter:description" content="Learn the places in our HIST 213 readings on a satellite map, one set at a time."><meta name="twitter:image" content="https://omatty123.github.io/teaching-site/winter-2027/hist-213/map-quiz/assets/map-quiz-preview.jpg">
+<title>Map Quiz · HIST 213</title><meta name="description" content="Find the countries, cities, rivers and seas of East Asia on a satellite map.">
+<meta property="og:title" content="Map Quiz · HIST 213"><meta property="og:description" content="Find the countries, cities, rivers and seas of East Asia on a satellite map."><meta property="og:type" content="website"><meta property="og:url" content="https://omatty123.github.io/teaching-site/winter-2027/hist-213/map-quiz/"><meta property="og:image" content="https://omatty123.github.io/teaching-site/winter-2027/hist-213/map-quiz/assets/map-quiz-preview.jpg"><meta property="og:image:alt" content="Satellite map of East Asia with numbered places">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Map Quiz · HIST 213"><meta name="twitter:description" content="Find the countries, cities, rivers and seas of East Asia on a satellite map."><meta name="twitter:image" content="https://omatty123.github.io/teaching-site/winter-2027/hist-213/map-quiz/assets/map-quiz-preview.jpg">
 <meta name="theme-color" content="#081d28"><link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/leaflet/leaflet.css"><link rel="stylesheet" href="assets/game.css">
 <script defer src="assets/leaflet/leaflet.js"></script><script defer src="assets/map-data.js"></script><script defer src="assets/game-state.js"></script><script defer src="assets/game-finale.js"></script><script defer src="assets/game.js"></script>
@@ -11,7 +11,7 @@
 <div id="map" aria-label="Satellite map of East Asia"></div><canvas id="finish-fireworks" aria-hidden="true" hidden></canvas>
 <header class="controls float">
 <button id="sound" type="button" aria-pressed="true" aria-label="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="waves" d="M17 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></svg></button>
-<select id="set" aria-label="Choose a set"></select>
+<select id="set" aria-label="Choose a quiz"></select>
 <div class="modes" role="group" aria-label="Mode"><button id="learn" type="button" aria-pressed="true">Learn</button><button id="quiz" type="button" aria-pressed="false">Quiz</button></div>
 </header>
 <section id="panel" class="float" aria-label="Current question">
@@ -25,13 +25,13 @@
 <div id="actions"></div>
 <progress id="bar" value="0" max="1" aria-label="Places done"></progress>
 </section>
-<button id="whole" class="float" type="button" hidden>Whole set</button>
-<div id="legend" class="float" hidden><span class="city"><i></i>Cities and islands</span><span class="river"><i></i>Rivers</span><span class="sea"><i></i>Seas</span></div>
+<button id="whole" class="float" type="button" hidden>Whole map</button>
+<div id="legend" class="float" hidden><span class="country"><i></i>Countries and regions</span><span class="city"><i></i>Cities</span><span class="river"><i></i>Rivers</span><span class="sea"><i></i>Seas</span></div>
 <p id="tiles" class="float" role="status" hidden></p>
 <details id="info" class="float"><summary>Map info</summary>
-<p><strong>Learn</strong> shows the names in our readings, with today’s name below when it is different. Tap a name to look closer.</p>
+<p><strong>Learn</strong> shows the names, with today’s name below when it is different. Tap a name to look closer.</p>
 <p><strong>Quiz</strong> gives you a name and numbers on the map. First try earns 100 points, second try 50. Five in a row raises your points.</p>
-<p>This is practice. Nothing is graded or sent to anyone. Finished sets are remembered only in this browser.</p>
+<p>This is practice. Nothing is graded or sent to anyone.</p>
 <p>Satellite pictures: Esri World Imagery. Borders are modern. Borders, rivers, seas and most locations: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a>. Other locations: <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">Wikidata</a>.</p></details>
 <noscript><p class="float">This quiz needs JavaScript.</p></noscript>
 </main></body></html>

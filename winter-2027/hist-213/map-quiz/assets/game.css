@@ -1,8 +1,8 @@
 /* Look and flow follow the Great Lakes Map Challenge. */
 body{margin:0;background:#152d34;overflow:hidden}
-#game{--city:#ffbd69;--river:#64e2d1;--sea:#74b9ff;--lime:#bdf468;--hot:#bdf468;--target:28px;--top:max(14px,env(safe-area-inset-top,0px));--side:16px;--foot:env(safe-area-inset-bottom,0px);position:relative;width:100%;height:100dvh;font-family:Outfit,Arial,sans-serif;color:#eef8f6}
+#game{--country:#d4a0ff;--city:#ffbd69;--river:#64e2d1;--sea:#1f66d0;--lime:#bdf468;--hot:#bdf468;--target:32px;--top:max(14px,env(safe-area-inset-top,0px));--side:16px;--foot:env(safe-area-inset-bottom,0px);position:relative;width:100%;height:100dvh;font-family:Outfit,Arial,sans-serif;color:#eef8f6}
 #game *{box-sizing:border-box}#game [hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
-.city{--kind:var(--city)}.river{--kind:var(--river)}.sea{--kind:var(--sea)}
+.country{--kind:var(--country)}.city{--kind:var(--city)}.river{--kind:var(--river)}.sea{--kind:var(--sea)}
 #map{position:fixed;inset:0;z-index:0;background:#152d34;font-family:inherit}
 #finish-fireworks{position:fixed;inset:0;width:100%;height:100%;z-index:900;pointer-events:none}
 .float{position:fixed;z-index:500;background:rgba(8,29,40,.95);border-radius:10px;box-shadow:0 5px 22px #0005}
@@ -13,7 +13,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 
 .controls{top:var(--top);left:50%;transform:translateX(-50%);display:flex;gap:3px;padding:4px}
 #game #sound{width:44px;padding:11px;background:none}#sound[aria-pressed=false]{color:#8fa9b2}#sound[aria-pressed=false] .waves{display:none}
-#game #set{width:292px;font-size:16px;text-overflow:ellipsis}
+#game #set{width:236px;font-size:16px;text-overflow:ellipsis}
 .modes{display:flex;gap:3px}#game .modes button{width:62px;padding:8px 0;background:none;color:#c4d9df}#game .modes button[aria-pressed=true]{background:#264754;color:var(--lime)}
 
 #panel{top:calc(var(--top) + 62px);left:50%;transform:translateX(-50%);width:312px;padding:12px 14px 15px}
@@ -33,19 +33,21 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 /* markers: the button is the tap area, the face is what you see */
 .pin{background:none;border:0;display:flex;align-items:center;justify-content:center}#game .pin.leaflet-marker-icon{pointer-events:none}
 #game .mark{pointer-events:auto;position:relative;flex-shrink:0;display:grid;place-items:center;width:var(--target);height:var(--target);min-height:0;padding:0;background:none;transform:translate(var(--dx,0px),var(--dy,0px));touch-action:manipulation}
-.face{display:grid;place-items:center;width:28px;height:28px;border:1px solid #082634;border-radius:4px;background:var(--kind);color:#082634;font-size:16px;font-weight:700;line-height:1;box-shadow:0 1px 4px #0008;pointer-events:none}
-.river .face{border-radius:8px}.sea .face{border-radius:50%}.dense .face{width:24px;height:24px;font-size:13px}
+.face{position:relative;display:grid;place-items:center;width:32px;height:32px;color:#082634;pointer-events:none}
+.face svg,#legend svg{overflow:visible;stroke:#061b26;stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #000a)}.face svg{position:absolute;inset:0;width:100%;height:100%}.fill{fill:var(--kind)}.wave{stroke:#fff;stroke-width:2}
+.face b{position:relative;z-index:201;font-size:16px;font-weight:700;line-height:1}.country b{top:-5px;left:-1px}.city b{top:6px}.river b{top:0}.sea b{top:-3px;color:#fff}
 .name{display:none;pointer-events:none}.name small{display:block;font-size:11px;font-weight:400;color:#c4d9df;margin-top:1px}
-@media(hover:hover){[data-mode=quiz] .mark:hover .face{background:#fff}}
-.mark.right .face{background:var(--lime);border-color:#163f19;color:#163f19}.mark.tried .face{background:#ffd4de;color:#701a30;border-color:#701a30;text-decoration:line-through}
+@media(hover:hover){[data-mode=quiz] .mark:hover .fill{fill:#fff}[data-mode=quiz] .mark:hover b{color:#082634}}
+.mark.right .fill{fill:var(--lime)!important}.mark.right b{color:#163f19}.mark.tried .fill{fill:#ffd4de!important}.mark.tried b{color:#701a30;text-decoration:line-through}
 [data-mode=quiz] .mark.right .name{display:block;position:absolute;bottom:calc(50% + 21px);left:50%;transform:translateX(-50%);width:max-content;padding:4px 8px;border-radius:5px;background:var(--lime);color:#163f19;font-size:13px;font-weight:600;line-height:1.15;box-shadow:0 2px 5px #0006}[data-mode=quiz] .mark.right small{display:none}
 #game[data-mode=learn] .mark{display:flex;gap:7px;width:max-content;max-width:170px;height:auto;min-height:34px;padding:5px 9px 5px 6px;background:#081d28;border:1px solid var(--kind);border-radius:5px;box-shadow:0 2px 5px #0006;text-align:left}
 #game[data-mode=learn] .mark:is(:hover,.on){background:#173d4b}[data-mode=learn] .mark.on{outline:2px solid var(--lime);outline-offset:2px}
-[data-mode=learn] .name{display:block;font-size:13px;font-weight:600;line-height:1.1}[data-mode=learn] .face{width:20px;height:20px;font-size:12px;box-shadow:none}
+#game[data-mode=learn] .mark.mini{width:22px;height:22px;min-height:0;padding:0;justify-content:center;border:0;background:none;box-shadow:none}#game[data-mode=learn] .mini .name{display:none}#game[data-mode=learn] .mini::after{content:"";position:absolute;inset:-7px}
+[data-mode=learn] .name{display:block;font-size:13px;font-weight:600;line-height:1.1}[data-mode=learn] .face{width:25px;height:25px;flex-shrink:0}[data-mode=learn] .face b{font-size:12px}[data-mode=learn] .country b{top:-4px}[data-mode=learn] .city b{top:4.5px}[data-mode=learn] .sea b{top:-2px}
 .leaflet-zoom-anim .lead{visibility:hidden}.flying .leaflet-marker-pane,.flying .leaflet-leads-pane{opacity:0}.leaflet-marker-pane,.leaflet-leads-pane{transition:opacity .25s}
 
 #game #whole{left:var(--side);bottom:calc(20px + var(--foot));background:#081d28;color:var(--lime)}
-#legend{left:var(--side);bottom:calc(20px + var(--foot));display:grid;gap:6px;padding:9px 12px;font-size:12px}#legend span{display:flex;align-items:center;gap:7px;color:var(--kind)}#legend i{width:12px;height:12px;background:var(--kind);border-radius:2px}#legend .river i{border-radius:4px}#legend .sea i{border-radius:50%}
+#legend{left:var(--side);bottom:calc(20px + var(--foot));display:grid;gap:6px;padding:9px 12px;font-size:12px}#legend span{display:flex;align-items:center;gap:7px;color:var(--kind)}#legend svg{width:19px;height:19px}#legend .sea{color:#8fc1ff}
 #whole:not([hidden])~#legend{bottom:calc(74px + var(--foot))}
 #info{right:var(--side);bottom:calc(58px + var(--foot));max-width:310px;max-height:calc(100dvh - 150px);overflow:auto;padding:0 12px;font-size:13px;line-height:1.5;color:#c9dde2}#info summary{min-height:44px;align-content:center;cursor:pointer}#info a{color:#eef8f6}
 #tiles{right:var(--side);top:72px;margin:0;padding:9px 13px;font-size:13px;max-width:280px}noscript p{left:16px;bottom:24px;padding:18px}
@@ -61,13 +63,13 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 @media(max-width:700px),(any-pointer:coarse){#game{--target:44px}#game #reveal{min-height:44px}}
 @media(max-width:700px){#game{--side:10px}#game #set{width:calc(100vw - 192px);max-width:292px;font-size:16px;padding-inline:10px 6px}#game .modes button{width:55px}#panel{width:min(340px,calc(100vw - 20px))}#panel.done{padding:26px 20px}
  #info{bottom:calc(45px + var(--foot))}#game :is(#whole,#legend){bottom:calc(45px + var(--foot))}#whole:not([hidden])~#legend{bottom:calc(97px + var(--foot))}.leaflet-control-scale{display:none}.leaflet-container .leaflet-control-attribution{font-size:9px}#tiles{top:auto;bottom:100px}
- #game[data-mode=learn] .mark{max-width:136px;padding:3px 7px 3px 4px;gap:5px}[data-mode=learn] .name{font-size:12px}[data-mode=learn] .name small{font-size:10.5px}[data-mode=learn] .face{width:18px;height:18px;font-size:11px}}
+ #game[data-mode=learn] .mark{max-width:136px;padding:3px 7px 3px 4px;gap:5px}[data-mode=learn] .name{font-size:12px}[data-mode=learn] .name small{font-size:10.5px}[data-mode=learn] .face{width:22px;height:22px}[data-mode=learn] .face b{font-size:11px}}
 @media(max-height:500px) and (orientation:landscape){#panel:not(.done){left:10px;transform:none;width:270px}.controls{left:10px;transform:none}#legend{display:none}#emblem{display:none}#panel.done{max-height:calc(100dvh - 20px);padding:16px 24px}}
 @media(prefers-reduced-motion:no-preference){
  #cheer.show{animation:pop .9s cubic-bezier(.16,1,.3,1) both}@keyframes pop{0%{opacity:0;translate:0 8px;scale:.94}25%{opacity:1;translate:0;scale:1}}
  #panel.done{animation:win .5s cubic-bezier(.16,1,.3,1) both}@keyframes win{from{opacity:.5;scale:.94}}
  .mark.right .face{animation:hit .52s cubic-bezier(.16,1,.3,1)}@keyframes hit{35%{transform:scale(1.35)}70%{transform:scale(.96)}}
- .mark.right .face::after{content:"";position:absolute;width:38px;height:38px;border:2px solid var(--lime);border-radius:inherit;animation:ring .6s ease-out forwards}@keyframes ring{to{transform:scale(1.75);opacity:0}}
+ .mark.right .face::after{content:"";position:absolute;width:40px;height:40px;border:2px solid var(--lime);border-radius:50%;animation:ring .6s ease-out forwards}@keyframes ring{to{transform:scale(1.75);opacity:0}}
  .mark.shake .face{animation:shake .32s}@keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
  .shape-river{animation:water 2.4s ease-in-out infinite alternate}@keyframes water{from{stroke-opacity:.6}}}
 @media(prefers-reduced-motion:reduce){#game *{animation:none!important;transition:none!important}}
