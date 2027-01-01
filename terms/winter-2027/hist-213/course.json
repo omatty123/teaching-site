@@ -103,7 +103,7 @@
       "date": "2027-01-05",
       "unit": "opening",
       "topic": "Introduction and the geography of East Asia",
-      "detail": "No assigned reading. Bring what you already know about the region to our first map exercise. In class: Try one of the guiding questions on the map.",
+      "detail": "No assigned reading. Bring what you already know about the region to our first map exercise. In class: Try one of the guiding questions on the map. Then take a current news story about China, Korea, or Japan and identify one historical question behind it.",
       "materials": []
     },
     {
@@ -135,136 +135,146 @@
       "meeting": 3,
       "date": "2027-01-12",
       "unit": "term",
-      "topic": "How Europe became the standard of modernity",
-      "detail": "Secondary reading: Columbia Asia for Educators, “What Do We Mean by ‘Modern’?” Skim Andre Gunder Frank, ReORIENT, introduction, pp. 1–51, for his thesis and strongest piece of evidence. Platebook: Choose your guiding question and write your first answer.",
+      "topic": "The Imjin War and the invasion of Joseon",
+      "detail": "Textbook: Chapter 15, pp. 247–254 (read before class). Primary sources: Hideyoshi’s letter, SJT, vol. 1, pp. 465–466. Keinen’s journal, SJT, vol. 1, pp. 467–472. Platebook: Write your first answers to the four questions and one question of your own.",
       "materials": []
     },
     {
       "meeting": 4,
       "date": "2027-01-14",
       "unit": "term",
-      "topic": "The Imjin War and the invasion of Joseon",
-      "detail": "Textbook: Read pp. 247–254. Primary sources: Hideyoshi’s letter and Keinen’s journal, SJT, vol. 1, pp. 465–472.",
-      "materials": []
+      "topic": "From Ming to Qing and the Macartney embassy",
+      "detail": "Textbook: Chapter 16, pp. 270–287 (background). Primary sources: Shi Kefa’s letters in “Horrid Beyond Description,” pp. 30–32. Qianlong’s 1793 letter to George III. Secondary reading: Andre Gunder Frank, ReORIENT, introduction, pp. 3–5, 12–14, 35, and 37, for his thesis and strongest piece of evidence. Columbia Asia for Educators, “What Do We Mean by ‘Modern’?” online. In class: Compare Qianlong’s answer with Frank’s account of the world economy.",
+      "materials": [
+        {
+          "label": "Columbia Asia for Educators, “What Do We Mean by ‘Modern’?”",
+          "href": "https://afe.easia.columbia.edu/chinawh/index.html"
+        }
+      ]
     },
     {
       "meeting": 5,
       "date": "2027-01-19",
       "unit": "term",
-      "topic": "From Ming to Qing and the Macartney embassy",
-      "detail": "Textbook: For background, ch. 16. Primary sources: Shi Kefa’s letters in “Horrid Beyond Description,” pp. 30–32 and Qianlong’s 1793 letter to George III.",
+      "topic": "Joseon land reform and Tokugawa social order",
+      "detail": "Textbook: Chapter 15, pp. 254–263 (background); Chapter 17, pp. 288–303 (background). Primary sources: Yu Hyŏngwŏn’s proposal for land reform, SKT, pp. 70–77 and 79–80. “Laws of Military Households.”",
       "materials": []
     },
     {
       "meeting": 6,
       "date": "2027-01-21",
       "unit": "term",
-      "topic": "Joseon land reform and Tokugawa social order",
-      "detail": "Textbook: For background, pp. 254–263 and ch. 17. Primary sources: Yu Hyŏngwŏn’s proposal for land reform, SKT, pp. 70–77 and 79–80, and “Laws of Military Households”.",
+      "topic": "Treaty ports in Qing China and Tokugawa Japan",
+      "detail": "Textbook: Connections, pp. 306–313, between chapters 17 and 18 (background). Primary sources: Treaty of Nanjing, arts. II–V and X. Harris Treaty, arts. III, IV, and VI. Compare what Chinese and Japanese officials had to concede.",
       "materials": []
     },
     {
       "meeting": 7,
       "date": "2027-01-26",
       "unit": "term",
-      "topic": "Current events and presentation workshop",
-      "detail": "Bring a current news story about China, Korea, or Japan. Identify one historical question your group would have to answer to explain the story to our class.",
+      "topic": "Taiping and Tonghak",
+      "detail": "Primary sources: The Taiping land program, SCT, pp. 223–226. The teachings of Choe Cheu and Choe Sihyeong in “The Emergence of the Tonghak Religion,” SKT, pp. 228–235 (spelled Ch’oe Cheu and Ch’oe Sihyŏng in the reading). Bring a passage about the social order from each.",
       "materials": []
     },
     {
       "meeting": 8,
       "date": "2027-01-28",
       "unit": "term",
-      "topic": "Treaty ports in Qing China and Tokugawa Japan",
-      "detail": "Textbook: For background, pp. 306–313. Primary sources: Treaty of Nanjing, arts. II–V and X, and Harris Treaty, arts. III, IV, and VI. Compare what Chinese and Japanese officials had to concede.",
+      "topic": "Meiji transformation",
+      "detail": "Textbook: Chapter 20, pp. 347–362 (background). Primary sources: “The Meiji Restoration,” SJT, pp. 669–674. “The Iwakura Mission,” SJT, pp. 677–681.",
       "materials": []
     },
     {
       "meeting": 9,
       "date": "2027-02-02",
       "unit": "term",
-      "topic": "Meiji transformation",
-      "detail": "Textbook: For background, ch. 20. Primary sources: “The Meiji Restoration” and “The Iwakura Mission,” SJT, pp. 669–674 and 677–681.",
+      "topic": "Joseon responses to the West and Tonghak in film",
+      "detail": "Textbook: Chapter 21, pp. 363–379 (background). Primary sources: “The Defense of Confucian Orthodoxy,” SKT, pp. 235–244. Revisit Choe Sihyeong, SKT, pp. 229–230 and 234–235. In class: A sequence from Im Kwon-taek’s Fly High, Run Far (1991).",
       "materials": []
     },
     {
       "meeting": 10,
       "date": "2027-02-04",
       "unit": "term",
-      "topic": "Taiping and Tonghak",
-      "detail": "Primary sources: The Taiping land program, SCT, pp. 223–226, and the teachings of Choe Cheu and Choe Sihyeong (spelled Ch’oe Cheu and Ch’oe Sihyŏng in the reading) in “The Emergence of the Tonghak Religion,” SKT, pp. 228–235. Bring a passage about the social order from each.",
+      "topic": "Japanese nationalism and the rise of empire",
+      "detail": "Textbook: Chapter 22, pp. 382–399 (background). Primary sources: Tokutomi Sohō, “A Japanese Nationalist’s View of the West and Asia,” SJT, pp. 798–811 (abridged).",
       "materials": []
     },
     {
       "meeting": 11,
       "date": "2027-02-09",
       "unit": "term",
-      "topic": "Joseon responses to the West and Tonghak in film",
-      "detail": "Textbook: For background, ch. 21. Primary sources: “The Defense of Confucian Orthodoxy,” SKT, pp. 235–244. Revisit Choe Sihyeong, SKT, pp. 229–230 and 234–235. In class: A sequence from Im Kwon-taek’s Fly High, Run Far (1991). Due: Midterm platebook with your guiding-question update, at the end of class.",
+      "topic": "Korean and Chinese nationalisms",
+      "detail": "Textbook: Chapter 23, pp. 400–414 (background); Chapter 24, pp. 415–429 (background). Primary sources: Korea’s Declaration of Independence, SKT, pp. 337–339 (longer selection through the Three Open Pledges). Lu Xun’s preface to Call to Arms. Due: Midterm platebook with your updated answers, at the end of class.",
       "materials": []
     },
     {
       "meeting": 12,
       "date": "2027-02-16",
       "unit": "term",
-      "topic": "Japanese nationalism and the rise of empire",
-      "detail": "Textbook: For background, ch. 22. Primary sources: Tokutomi Sohō, “A Japanese Nationalist’s View of the West and Asia,” SJT, pp. 798–811 (abridged). Due: Primary Source Interpretation Project 2 this evening.",
+      "topic": "The Pacific War",
+      "detail": "Textbook: Connections, pp. 430–438, between chapters 24 and 25 (background). Primary sources: Konoe’s 1937 address, SMC, pp. 315–316. Chiang Kai-shek’s reply to a later Konoe statement, SMC, pp. 319–324. Kim Tŏkchin’s testimony, “I Have Much to Say to the Korean Government.” Kim Tŏkchin’s testimony describes rape and sexual slavery under the Japanese military. Due: Primary Source Interpretation Project 2 this evening.",
       "materials": []
     },
     {
       "meeting": 13,
       "date": "2027-02-18",
       "unit": "term",
-      "topic": "Korean and Chinese nationalisms",
-      "detail": "Textbook: For background, chs. 23–24. Primary sources: Korea’s Declaration of Independence (longer selection through the Three Open Pledges, SKT, pp. 337–339), and Lu Xun’s preface to A Call to Arms.",
+      "topic": "Civil war and revolution in China",
+      "detail": "Textbook: Chapter 25, pp. 439–454 (background). Primary sources: He Zhen, “What Women Should Know About Communism,” longer selection. Chiang Kai-shek, “Essentials of the New Life Movement.” In class: Compare both with the opening paragraphs of section II in Mao Zedong’s “Reform Our Study.”",
       "materials": []
     },
     {
       "meeting": 14,
       "date": "2027-02-23",
       "unit": "term",
-      "topic": "The Pacific War",
-      "detail": "Textbook: For background, pp. 430–438. Primary sources: Read Konoe’s 1937 address and Chiang Kai-shek’s reply to a later Konoe statement, SMC, pp. 315–316 and 319–324, and Kim Tŏkchin’s testimony, “I Have Much to Say to the Korean Government.” Kim Tŏkchin’s testimony describes rape and sexual slavery under the Japanese military.",
+      "topic": "Rebuilding Japan and divided Korea",
+      "detail": "Textbook: Chapter 26, pp. 461–470 (background); Chapter 28, pp. 490–493 (background). Primary sources: Constitution of Japan (1947), arts. 1, 9, and 21. Hwang Sun-won, “Cranes.”",
       "materials": []
     },
     {
       "meeting": 15,
       "date": "2027-02-25",
       "unit": "term",
-      "topic": "Civil war and revolution in China",
-      "detail": "Textbook: For background, ch. 25. Primary sources: He Zhen, “What Women Should Know about Communism” (longer selection), and Chiang Kai-shek, “Essentials of the New Life Movement.” In class: Compare both with the opening paragraphs of section II in Mao Zedong’s “Reform Our Study.”",
+      "topic": "Governing the People’s Republic of China",
+      "detail": "Textbook: Chapter 27, pp. 472–489 (background). Primary sources: Lu Dingyi’s Hundred Flowers speech. Red Guards’ “Big Character Poster” (1966), textbook, p. 485. Compare the limits each text places on political authority and dissent.",
       "materials": []
     },
     {
       "meeting": 16,
       "date": "2027-03-02",
       "unit": "term",
-      "topic": "Rebuilding Japan and governing the People’s Republic of China",
-      "detail": "Textbook: For background, pp. 461–470 and 472–489. Primary sources: Constitution of Japan (1947), arts. 1, 9, and 21, and Lu Dingyi’s Hundred Flowers speech. Compare the limits each text places on political authority and dissent.",
+      "topic": "Japan and South Korea rise again",
+      "detail": "Textbook: Chapter 28, pp. 494–504 (background); Chapter 29, pp. 516–519 (background). Primary sources: The Income-Doubling Plan (1961), SJT, pp. 1102–1105. Park Chung Hee, “To Build a Nation” (1971), SKT, pp. 395–400 (spelled Pak Chŏnghŭi in the reading).",
       "materials": []
     },
     {
       "meeting": 17,
       "date": "2027-03-04",
       "unit": "term",
-      "topic": "Divided Korea and the costs of Japanese economic growth",
-      "detail": "Textbook: For background, chs. 28–29. Primary sources: Hwang Sun-won, “Cranes,” and the 1960 White Paper on the People’s Livelihood. In class: Compare the White Paper with the Minamata protesters’ declaration.",
+      "topic": "China returns to the center of the world economy",
+      "detail": "Textbook: Chapter 30, pp. 524–531 (background). Primary sources: Deng Xiaoping, “Build Socialism with Chinese Characteristics” (1984), SCT, pp. 507–510. Secondary reading: Juan Du, The Shenzhen Experiment, pp. 9–12. Andre Gunder Frank, ReORIENT, pp. 7 and 37. In class: Compare Deng’s plan with Frank’s claim, on p. 37, that power may be returning to Asia.",
       "materials": []
     },
     {
       "meeting": 18,
       "date": "2027-03-09",
       "unit": "term",
-      "topic": "Contemporary East Asia · group presentations",
-      "detail": "Bring a question about the historical context or the evidence used by another group.",
-      "materials": []
+      "topic": "East Asia in the world now · group presentations",
+      "detail": "Textbook: Chapter 30, pp. 538–539 (background). Primary sources: Jiang Zemin’s New Year’s greeting to Taiwan (1995), SMC, pp. 516–521. Xi Jinping’s speech on a Silk Road economic belt (2013), online. Secondary reading: “East Asia in the World Now,” fact sheet on what the region leads the world in today. In class: Readings in the first half, presentations in the second. Bring a question about the historical context or the evidence used by another group.",
+      "materials": [
+        {
+          "label": "Xi Jinping’s speech on a Silk Road economic belt (2013)",
+          "href": "https://china.usc.edu/node/21218"
+        }
+      ]
     },
     {
       "meeting": 19,
       "date": "2027-03-11",
       "unit": "term",
-      "topic": "Contemporary East Asia · group presentations",
-      "detail": "Final presentations and end-of-term participation self-evaluation. We will close by answering all four guiding questions and comparing the evidence our class finds most persuasive. Due: Final platebook with your answer to your guiding question, at the end of class.",
+      "topic": "East Asia in the world now · group presentations",
+      "detail": "Final presentations and end-of-term participation self-evaluation. We will close by answering all four guiding questions, comparing the evidence our class finds most persuasive, and asking, “What will happen?” Due: Final platebook with your answers to the four questions and your own, at the end of class.",
       "materials": []
     }
   ]
