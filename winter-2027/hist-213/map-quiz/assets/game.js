@@ -6,9 +6,9 @@
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   // one silhouette for each kind of place; the number sits on it
   const ICON = {
-    country: '<path d="M3 0v33" stroke-width="3.5"/><path class="fill" d="M3 1h31l-6 10 6 10H3z"/>',
-    city: '<rect class="fill" x="2" y="2" width="28" height="28" rx="7"/>',
-    sea: '<circle class="fill" cx="16" cy="16" r="15"/><path class="wave" d="M5 23c2.5-2.5 5-2.5 7.3 0s5 2.5 7.4 0 5-2.5 7.3 0"/>'
+    country: '<path class="pole" d="M4.5 3v27"/><path class="fill" d="M4.5 4h26v17h-26z"/>',
+    city: '<rect class="fill" x="4" y="4" width="24" height="24" rx="1.5"/>',
+    sea: '<circle class="fill" cx="16" cy="16" r="13"/>'
   };
   ICON.river = ICON.sea; // rivers and seas are one kind to the eye: bodies of water
   const icon = kind => `<svg viewBox="0 0 32 32" aria-hidden="true">${ICON[kind]}</svg>`;
@@ -30,7 +30,7 @@
   L.polyline(borders.map(b => b.map(([x, y]) => [y, x])), {color: '#fff', weight: 1, opacity: .38, interactive: false}).addTo(map);
   L.control.scale({imperial: false, position: 'bottomright', maxWidth: 100}).addTo(map);
   const leads = map.createPane('leads'); leads.style.zIndex = 590; leads.style.pointerEvents = 'none';
-  const color = {country: '#ff6b6b', city: '#ffbd69', river: '#5aa2ff', sea: '#5aa2ff'}, marks = new Map();
+  const color = {country: '#e58d84', city: '#f0bd85', river: '#78aee2', sea: '#78aee2'}, marks = new Map();
   for (const p of places) {
     const pin = L.marker([p.lat, p.lon], {keyboard: false, riseOnHover: true, icon: L.divIcon({className: `pin ${p.kind}`, iconSize: [32, 32], iconAnchor: [16, 16], html: `<button type="button" class="mark ${p.kind}" data-place="${p.id}"><span class="face">${icon(p.kind)}<b></b></span><span class="name">${p.name}${p.now ? `<small>${p.now}</small>` : ''}</span></button>`})}).addTo(map);
     const button = pin.getElement().firstChild; L.DomEvent.disableClickPropagation(button); button.addEventListener('click', e => tap(e, p));
