@@ -7,8 +7,8 @@
   // one silhouette for each kind of place; the number sits on it
   const ICON = {
     country: '<path d="M3 0v33" stroke-width="3.5"/><path class="fill" d="M3 1h31l-6 10 6 10H3z"/>',
-    city: '<path class="fill" d="M0 32V17h6V9h5V5l5-6 5 6v8h5v-3h6v22z"/>',
-    river: '<path class="fill" d="M0 7c5-7 11-6 16-1s11 6 16-1v20c-5 7-11 6-16 1s-11-6-16 1z"/>',
+    city: '<rect class="fill" x="2" y="2" width="28" height="28" rx="7"/>',
+    river: '<path class="fill" d="M16-2C20 6 29 12 29 20.5a13 12.5 0 0 1-26 0C3 12 12 6 16-2z"/>',
     sea: '<circle class="fill" cx="16" cy="16" r="15"/><path class="wave" d="M5 23c2.5-2.5 5-2.5 7.3 0s5 2.5 7.4 0 5-2.5 7.3 0"/>'
   };
   const icon = kind => `<svg viewBox="0 0 32 32" aria-hidden="true">${ICON[kind]}</svg>`;

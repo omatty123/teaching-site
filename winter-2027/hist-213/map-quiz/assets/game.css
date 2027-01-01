@@ -35,7 +35,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 #game .mark{pointer-events:auto;position:relative;flex-shrink:0;display:grid;place-items:center;width:var(--target);height:var(--target);min-height:0;padding:0;background:none;transform:translate(var(--dx,0px),var(--dy,0px));touch-action:manipulation}
 .face{position:relative;display:grid;place-items:center;width:32px;height:32px;color:#082634;pointer-events:none}
 .face svg,#legend svg{overflow:visible;stroke:#061b26;stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #000a)}.face svg{position:absolute;inset:0;width:100%;height:100%}.fill{fill:var(--kind)}.wave{stroke:#fff;stroke-width:2}
-.face b{position:relative;z-index:201;font-size:16px;font-weight:700;line-height:1}.country b{top:-5px;left:-1px}.city b{top:6px}.river b{top:0}.sea b{top:-3px;color:#fff}
+.face b{position:relative;z-index:201;font-size:16px;font-weight:700;line-height:1}.country b{top:-5px;left:-1px}.river b{top:4px}.sea b{top:-3px;color:#fff}
 .name{display:none;pointer-events:none}.name small{display:block;font-size:11px;font-weight:400;color:#c4d9df;margin-top:1px}
 @media(hover:hover){[data-mode=quiz] .mark:hover .fill{fill:#fff}[data-mode=quiz] .mark:hover b{color:#082634}}
 .mark.right .fill{fill:var(--lime)!important}.mark.right b{color:#163f19}.mark.tried .fill{fill:#ffd4de!important}.mark.tried b{color:#701a30;text-decoration:line-through}
@@ -43,7 +43,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 #game[data-mode=learn] .mark{display:flex;gap:7px;width:max-content;max-width:170px;height:auto;min-height:34px;padding:5px 9px 5px 6px;background:#081d28;border:1px solid var(--kind);border-radius:5px;box-shadow:0 2px 5px #0006;text-align:left}
 #game[data-mode=learn] .mark:is(:hover,.on){background:#173d4b}[data-mode=learn] .mark.on{outline:2px solid var(--lime);outline-offset:2px}
 #game[data-mode=learn] .mark.mini{width:22px;height:22px;min-height:0;padding:0;justify-content:center;border:0;background:none;box-shadow:none}#game[data-mode=learn] .mini .name{display:none}#game[data-mode=learn] .mini::after{content:"";position:absolute;inset:-7px}
-[data-mode=learn] .name{display:block;font-size:13px;font-weight:600;line-height:1.1}[data-mode=learn] .face{width:25px;height:25px;flex-shrink:0}[data-mode=learn] .face b{font-size:12px}[data-mode=learn] .country b{top:-4px}[data-mode=learn] .city b{top:4.5px}[data-mode=learn] .sea b{top:-2px}
+[data-mode=learn] .name{display:block;font-size:13px;font-weight:600;line-height:1.1}[data-mode=learn] .face{width:25px;height:25px;flex-shrink:0}[data-mode=learn] .face b{font-size:12px}[data-mode=learn] .country b{top:-4px}[data-mode=learn] .river b{top:3px}[data-mode=learn] .sea b{top:-2px}
 .leaflet-zoom-anim .lead{visibility:hidden}.flying .leaflet-marker-pane,.flying .leaflet-leads-pane{opacity:0}.leaflet-marker-pane,.leaflet-leads-pane{transition:opacity .25s}
 
 #game #whole{left:var(--side);bottom:calc(20px + var(--foot));background:#081d28;color:var(--lime)}
