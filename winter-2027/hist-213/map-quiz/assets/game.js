@@ -8,9 +8,9 @@
   const ICON = {
     country: '<path d="M3 0v33" stroke-width="3.5"/><path class="fill" d="M3 1h31l-6 10 6 10H3z"/>',
     city: '<rect class="fill" x="2" y="2" width="28" height="28" rx="7"/>',
-    river: '<path class="fill" d="M16-2C20 6 29 12 29 20.5a13 12.5 0 0 1-26 0C3 12 12 6 16-2z"/>',
     sea: '<circle class="fill" cx="16" cy="16" r="15"/><path class="wave" d="M5 23c2.5-2.5 5-2.5 7.3 0s5 2.5 7.4 0 5-2.5 7.3 0"/>'
   };
+  ICON.river = ICON.sea; // rivers and seas are one kind to the eye: bodies of water
   const icon = kind => `<svg viewBox="0 0 32 32" aria-hidden="true">${ICON[kind]}</svg>`;
   for (const e of document.querySelectorAll('#legend i')) e.outerHTML = icon(e.parentNode.className);
   const byId = new Map(places.map(p => [p.id, p])), ALL = sets.length;
@@ -30,7 +30,7 @@
   L.polyline(borders.map(b => b.map(([x, y]) => [y, x])), {color: '#fff', weight: 1, opacity: .38, interactive: false}).addTo(map);
   L.control.scale({imperial: false, position: 'bottomright', maxWidth: 100}).addTo(map);
   const leads = map.createPane('leads'); leads.style.zIndex = 590; leads.style.pointerEvents = 'none';
-  const color = {country: '#d4a0ff', city: '#ffbd69', river: '#64e2d1', sea: '#5aa2ff'}, marks = new Map();
+  const color = {country: '#ff6b6b', city: '#ffbd69', river: '#5aa2ff', sea: '#5aa2ff'}, marks = new Map();
   for (const p of places) {
     const pin = L.marker([p.lat, p.lon], {keyboard: false, riseOnHover: true, icon: L.divIcon({className: `pin ${p.kind}`, iconSize: [32, 32], iconAnchor: [16, 16], html: `<button type="button" class="mark ${p.kind}" data-place="${p.id}"><span class="face">${icon(p.kind)}<b></b></span><span class="name">${p.name}${p.now ? `<small>${p.now}</small>` : ''}</span></button>`})}).addTo(map);
     const button = pin.getElement().firstChild; L.DomEvent.disableClickPropagation(button); button.addEventListener('click', e => tap(e, p));
@@ -48,13 +48,20 @@
 
   // Keep every number or name at its place. When two collide, one moves and a thin line points to the place.
   function layout() {
-    const size = parseFloat(getComputedStyle(game).getPropertyValue('--target')), face = 32, box = $('map').getBoundingClientRect(), learn = mode === 'learn';
+    const size = parseFloat(getComputedStyle(game).getPropertyValue('--target')), small = Math.min(innerWidth, innerHeight) <= 500 && ids.length > 12, face = small ? 25 : 32, box = $('map').getBoundingClientRect(), learn = mode === 'learn';
     const walls = [...document.querySelectorAll('.controls,#panel:not(.done),#info,#legend,#whole,.leaflet-control-scale,.leaflet-control-attribution')].filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect());
     const bounds = {left: learn ? 6 : 0, top: 0, right: box.width - (learn ? 6 : 0), bottom: box.height - 18};
+    game.classList.toggle('dense', small);
     for (const id of ids) { const b = marks.get(id).button; b.hidden = false; b.classList.remove('mini'); }
-    const points = ids.map(id => { const p = byId.get(id), b = marks.get(id).button, r = learn ? b.getBoundingClientRect() : 0; return {id, priority: p.kind === 'city' ? 1 : 0, width: r.width, height: r.height, ...map.latLngToContainerPoint([p.lat, p.lon])}; });
+    const points = ids.map(id => { const p = byId.get(id), b = marks.get(id).button, r = learn ? b.getBoundingClientRect() : 0; return {id, keepAtSource: !!p.pin, push: p.push, preferredDirection: p.lean && {x: p.lean[0], y: p.lean[1]}, priority: p.kind === 'city' ? 1 : 0, width: r.width, height: r.height, ...map.latLngToContainerPoint([p.lat, p.lon])}; });
+    const rect = q => ({left: q.x + q.dx - q.width / 2, right: q.x + q.dx + q.width / 2, top: q.y + q.dy - q.height / 2, bottom: q.y + q.dy + q.height / 2});
     // a name that would land far from its place shrinks to its number, which stays at the place
-    const write = () => State.layoutLearningLabels(points.map(q => ({...q, labelOffset: q.mini ? null : {x: 0, y: spot ? -38 : -22}})), {bounds, obstacles: walls});
+    const write = () => {
+      const hits = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top, free = q => { const r = rect(q); return r.left >= bounds.left && r.right <= bounds.right && r.top >= bounds.top && r.bottom <= bounds.bottom && !walls.some(w => hits(r, w)); };
+      const held = points.filter(q => q.keepAtSource).map(q => ({...q, dx: 0, dy: spot ? -38 : 0})).filter(free), s = held[0];
+      for (const q of points.filter(q => q.push && s && !spot)) if (hits(rect({...q, dx: 0, dy: -22}), rect(s))) { const at = {...q, dx: s.x - s.width / 2 - 5 - q.width / 2 - q.x, dy: s.y + 4 - q.y}; if (free(at)) held.push(at); }
+      return [...held, ...State.layoutLearningLabels(points.filter(q => !held.some(h => h.id === q.id)).map(q => ({...q, labelOffset: q.mini ? null : {x: 0, y: spot ? -38 : -22}})), {bounds, obstacles: [...walls, ...held.map(rect)]})];
+    };
     let named = learn ? write() : null;
     for (let round = 0; learn && round < 8; round++) {
       const lost = named.filter(q => !points.find(x => x.id === q.id).mini && Math.hypot(q.dx, q.dy) > (innerWidth <= 700 ? 62 : 110)).sort((a, b) => Math.hypot(b.dx, b.dy) - Math.hypot(a.dx, a.dy)); if (!lost.length) break;
@@ -79,7 +86,7 @@
   let spot = null, home = true, homeSet = -1, flying = false;
   function view(list) {
     const b = L.latLngBounds(list.every(id => byId.get(id).kind !== 'city') ? [[24, 100], [44.5, 142]] : list.map(id => [byId.get(id).lat, byId.get(id).lon])).pad(.06);
-    const side = innerHeight <= 500 && innerWidth > innerHeight, phone = innerWidth <= 700, edge = phone ? 28 : 90;
+    const side = innerHeight <= 500 && innerWidth > innerHeight, phone = innerWidth <= 700, edge = phone ? 20 : 90;
     return [b, {paddingTopLeft: side ? [310, 45] : [edge, phone ? 262 : 274], paddingBottomRight: [edge, phone ? 104 : 74], maxZoom: 7}];
   }
   function go(move, animate) {
@@ -110,13 +117,13 @@
   const say = (text, tone = '') => { $('feedback').textContent = text; $('feedback').dataset.tone = tone; };
   const button = (text, run, main) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; if (main) b.className = 'main'; b.addEventListener('click', run); return b; };
   const the = p => p.category === 'water' || p.category === 'country' && p.aliases ? `the ${p.name}` : p.name;
-  const fact = p => p.category === 'country' ? (p.aliases ? `${p.name}: ${p.aliases}${p.aliases.includes(p.today) ? '' : ` (${p.today})`}.` : `That’s ${p.name}.`) : p.category === 'cities' ? (p.now ? `${p.name} is ${p.today}${p.today.includes(',') ? ',' : ''} today.` : p.today ? `${p.today}.` : 'That’s it.') : p.aliases ? (p.aliases.startsWith('Also') ? `${p.aliases}.` : `Also called ${p.aliases}.`) : p.note;
+  const fact = p => p.category === 'country' ? (p.aliases ? `${p.name}: ${p.aliases}${p.aliases.includes(p.today) ? '' : ` (${p.today})`}.` : `That’s ${p.name}.`) : p.category === 'cities' ? `${p.today || p.name}.${p.old ? ` ${p.old} in our readings.` : ''}` : p.aliases ? (p.aliases.startsWith('Also') ? `${p.aliases}.` : `Also called ${p.aliases}.`) : p.note;
   function clean() { for (const {button: b} of marks.values()) b.classList.remove('right', 'tried', 'shake', 'on'); for (const id of ids) paintShape(id); $('cheer').classList.remove('show'); panel.classList.remove('done'); for (const e of ['emblem', 'stats', 'close', 'reveal']) $(e).toggleAttribute('hidden', true); if (spot) { spot.remove(); spot = null; } $('actions').replaceChildren(); }
   function score() { $('points').textContent = points; $('streak').textContent = streak; const x = streak >= 15 ? 3 : streak >= 10 ? 2 : streak >= 5 ? 1.5 : 1; $('combo').hidden = x === 1; $('combo').textContent = `×${x}`; game.dataset.tier = streak >= 20 ? 5 : streak >= 15 ? 4 : streak >= 10 ? 3 : streak >= 5 ? 2 : 1; return x; }
   function setMode(next) {
     clearTimeout(timer); Finale.stop(); mode = next; over = false; game.dataset.mode = mode; clean(); say('');
     $('learn').setAttribute('aria-pressed', mode === 'learn'); $('quiz').setAttribute('aria-pressed', mode === 'quiz');
-    ids.forEach((id, i) => { const p = byId.get(id), b = marks.get(id).button; b.querySelector('.face b').textContent = i + 1; b.setAttribute('aria-label', mode === 'learn' ? `${p.name}${p.today ? `, ${p.today}` : ''}` : `Number ${i + 1}, ${p.kind}`); });
+    ids.forEach((id, i) => { const p = byId.get(id), b = marks.get(id).button; b.querySelector('.face b').textContent = i + 1; b.setAttribute('aria-label', mode === 'learn' ? `${p.name}${p.today ? `, ${p.today}` : ''}` : `Number ${i + 1}, ${{country: 'country', city: 'city'}[p.kind] || 'body of water'}`); });
   }
   function choose(i, next = mode) {
     set = i; ids = idsOf(i); $('set').value = i;
@@ -131,7 +138,7 @@
     $('actions').append(button(`Quiz me on these ${ids.length}`, () => startQuiz(), true)); goHome(animate);
   }
   function look(p) {
-    clean(); marks.get(p.id).button.classList.add('on'); paintShape(p.id, 'right'); $('title').textContent = p.name; $('sub').textContent = p.category === 'country' ? p.aliases : p.category === 'cities' ? (p.now ? `${p.today}, today` : p.today) : p.aliases.startsWith('Also') || !p.aliases ? p.aliases : `Also called ${p.aliases}`; say(p.category === 'country' ? p.today : p.note);
+    clean(); marks.get(p.id).button.classList.add('on'); paintShape(p.id, 'right'); $('title').textContent = p.name; $('sub').textContent = p.category === 'country' ? p.aliases : p.category === 'cities' ? p.today : p.aliases.startsWith('Also') || !p.aliases ? p.aliases : `Also called ${p.aliases}`; say(p.category === 'country' ? p.today : p.old ? `${p.old} in our readings.` : p.note);
     $('actions').append(button('Whole map', () => startLearn()), button('Quiz me', () => startQuiz(), true)); goTo(p); $('whole').hidden = true;
     if (p.kind === 'city') spot = L.circleMarker([p.lat, p.lon], {radius: 11, weight: 3, color: '#bdf468', fillColor: '#bdf468', fillOpacity: .2, interactive: false}).addTo(map);
   }
@@ -147,7 +154,7 @@
   function solve(shown) {
     const p = now(); solved = true; clearTimeout(timer); timer = 0; $('reveal').hidden = true; marks.get(p.id).button.classList.remove('tried'); marks.get(p.id).button.classList.add('right'); paintShape(p.id, 'right'); $('bar').value = at + 1;
     say(fact(p), shown ? '' : 'right');
-    if (shown) $('actions').append(button(at + 1 === queue.length ? 'See results' : 'Next place', next, true)); else timer = setTimeout(next, p.now ? 1900 : 1500);
+    if (shown) $('actions').append(button(at + 1 === queue.length ? 'See results' : 'Next place', next, true)); else timer = setTimeout(next, p.now || p.old ? 1900 : 1500);
   }
   function tap(e, p) {
     if (flying) return;
@@ -156,7 +163,7 @@
     if (solved) return hurry();
     if (e.detail > 0) { // on a phone the tap areas overlap: the nearest number wins
       const near = [...marks].filter(([id, m]) => ids.includes(id) && !m.button.hidden).map(([id, m]) => { const r = m.button.getBoundingClientRect(); return {id, x: r.left + r.width / 2, y: r.top + r.height / 2}; });
-      const id = State.resolveMarkerTarget(near, {x: e.clientX, y: e.clientY}, {faceSize: 32, targetSize: 44}); if (!id) return; p = byId.get(id);
+      const id = State.resolveMarkerTarget(near, {x: e.clientX, y: e.clientY}, {faceSize: game.classList.contains('dense') ? 25 : 32, targetSize: 44}); if (!id) return; p = byId.get(id);
     }
     if (tried.has(p.id)) return;
     const want = now(), b = marks.get(p.id).button;
