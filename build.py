@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
 KIT = ROOT / "kit"
@@ -46,6 +47,11 @@ def asset_hash(path):
 def short_date(iso):
     d = dt.date.fromisoformat(iso)
     return d.strftime("%a %b ") + str(d.day)
+
+
+def clock(hhmm):
+    h, m = map(int, hhmm.split(":"))
+    return f"{h % 12 or 12}:{m:02} " + ("a.m." if h < 12 else "p.m.")
 
 
 def long_date(iso):
@@ -281,7 +287,42 @@ var h='./';for(var i=0;i<p.length;i++){{if(p[i].date>=t){{h=p[i].href;break;}}}}
 document.getElementById('go').href=h;location.replace(h);}})();</script></body></html>
 """
     (out_dir / "today.html").write_text(today_html)
+    (out_dir / "next.html").write_text(build_next(site, term, course, rel))
     return out_path
+
+
+def build_next(site, term, course, rel):
+    """next.html: the next class by date, for the box on the Canvas home page (Canvas blocks scripts in its own files)."""
+    meet = course["meeting"]
+    end = dt.time.fromisoformat(meet["end"])
+    start = meet["timeLabel"].split("–")[0]
+    labels = r"(?:^| )(Textbook|Primary sources|Secondary reading|In class|Platebook|Due): "
+
+    def section(day, when, topic, detail):
+        d = dt.date.fromisoformat(day)
+        until = dt.datetime.combine(d, end, ZoneInfo("America/Chicago")).isoformat()
+        parts = re.split(labels, detail or "")
+        body = f"<p>{e(parts[0])}</p>" if parts[0] else ""
+        body += "".join(f"<p><strong>{k}:</strong> {e(v)}</p>" for k, v in zip(parts[1::2], parts[2::2]))
+        return f'<section data-until="{until}" hidden><p class="date">{long_date(day)} · {e(when)}</p><h1>{e(topic)}</h1>{body}</section>'
+
+    days = [(s["date"], f'{start} · {meet["location"]}', s["topic"], s.get("detail")) for s in course["schedule"]]
+    days += [(x["date"], "No class", x["label"], "") for x in term.get("noClassDates", [])
+             if dt.date.fromisoformat(x["date"]).strftime("%a") in meet["days"]]
+    days.sort()
+    last = max(s["date"] for s in course["schedule"])
+    later = "".join(
+        f'<p>{e(a["label"])}: due {long_date(a["due"][:10])}, {clock(a["due"][11:16])}</p>'
+        for a in course.get("assignments", []) if a["due"][:10] > last
+    )
+    head = page_head(site, title=f'What’s next · {course["code"]}', description=f'The next {course["code"]} class.',
+                     og_image=course["theme"]["banner"]["src"], rel=rel, og_path=f'{term["term"]}/{course["slug"]}/next.html').split('<link rel="preconnect"')[0]
+    return f"""<!doctype html>
+<html lang="en"><head>{head}<style>body{{margin:0;background:#f7f1ef;color:#241f1e;font:15px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif}}h1{{font-size:19px;line-height:1.25;margin:2px 0 5px}}p{{margin:0 0 4px}}.date{{font-size:14px;color:{e(course["theme"]["color"])};font-weight:bold}}</style></head>
+<body><noscript><p><a href="./" target="_blank">Every class, day by day</a></p></noscript>
+{"".join(section(*x) for x in days)}<section data-until="end" hidden><p>Our last class was {long_date(last)}.</p>{later}</section>
+<script>const s=[...document.querySelectorAll("section")];(s.find(x=>Date.parse(x.dataset.until)>Date.now())||s[s.length-1]).hidden=false;</script></body></html>
+"""
 
 
 def build_weekly_schedule(term, courses):
@@ -480,7 +521,7 @@ def build_all(root=ROOT, strict=False):
         if term_id == current_id:
             built.append(build_term_index(site, term, courses, root=root))
     if strict:
-        probs = strict_privacy_check(built)
+        probs = strict_privacy_check(built + [p for p in (b.with_name("next.html") for b in built) if p.exists()])
         if probs:
             raise RuntimeError("Strict public boundary check failed:\n  - " + "\n  - ".join(probs))
     return built

@@ -21,11 +21,20 @@ class TeachingSiteTests(unittest.TestCase):
         self.assertIn("og:image", course_html)
         self.assertIn("twitter:card", course_html)
 
+    def test_next_box_has_every_class_in_date_order(self):
+        build.build_all(root=ROOT, strict=True)
+        import json, re
+        box = (ROOT / "winter-2027/hist-213/next.html").read_text()
+        course = json.loads((ROOT / "terms/winter-2027/hist-213/course.json").read_text())
+        dates = re.findall(r'data-until="(\d{4}-\d\d-\d\d)T', box)
+        self.assertEqual(dates, sorted(dates))
+        self.assertTrue({s["date"] for s in course["schedule"]} <= set(dates))
+
     def test_house_style_check_clean_on_generated_pages(self):
         checker = Path.home() / ".claude/hooks/house-style-check.py"
         if not checker.is_file():
             return
-        for rel in ("index.html", "winter-2027/hist-213/index.html"):
+        for rel in ("index.html", "winter-2027/hist-213/index.html", "winter-2027/hist-213/next.html"):
             proc = subprocess.run([sys.executable, str(checker), str(ROOT / rel)], capture_output=True, text=True)
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
